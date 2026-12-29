@@ -12,7 +12,7 @@ Firmware_Diy_Core() {
 	# ${OP_BRANCH}			OpenWrt 源码分支
 	# ${CONFIG_FILE}		配置文件
 	
-	Author=AUTO
+	Author="unbou"
 	# 作者名称, AUTO: [自动识别]
 	
 	Author_URL=AUTO
@@ -24,7 +24,7 @@ Firmware_Diy_Core() {
 	Default_IP="10.168.8.1"
 	# 固件 IP 地址
 	
-	Default_Title="Powered by AutoBuild-Actions"
+	Default_Title="OpenWrt AutoBuild by unbou"
 	# 固件终端首页显示的额外信息
 	
 	Short_Fw_Date=true
@@ -241,4 +241,11 @@ EOF
 		# ReleaseDL https://api.github.com/repos/Loyalsoldier/v2ray-rules-dat/releases/latest geoip.dat ${BASE_FILES}/usr/v2ray
 	;;
 	esac
+if [ "${CONFIG_FILE}" = "x86_64" ]; then
+    mkdir -p "${WORK}/files"
+
+    cp -a "${CustomFiles}/x86_64/." "${WORK}/files/"
+
+    chmod 755 "${WORK}/files/etc/uci-defaults/99-unbou-custom"
+fi
 }
