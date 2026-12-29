@@ -242,10 +242,8 @@ EOF
 	;;
 	esac
 if [ "${CONFIG_FILE}" = "x86_64" ]; then
-    mkdir -p "${WORK}/files"
-
-    cp -a "${CustomFiles}/x86_64/." "${WORK}/files/"
-
-    chmod 755 "${WORK}/files/etc/uci-defaults/99-unbou-custom"
+    install -D -m 0755 \
+        "${CustomFiles}/99-unbou-custom" \
+        "${WORK}/files/etc/uci-defaults/99-unbou-custom"
 fi
 }
