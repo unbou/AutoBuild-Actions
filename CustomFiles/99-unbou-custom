@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+case "$(uci -q get system.@system[0].hostname || true)" in
+    ImmortalWrt|immortalwrt)
+        uci set system.@system[0].hostname='OpenWrt'
+        uci commit system
+        ;;
+esac
+
+exit 0
